@@ -1,0 +1,75 @@
+#!/bin/bash
+# Lead names fix: clean names + no-name welcome. Run:  cd /var/www/team && sudo bash /tmp/install_names.sh
+set -e
+[ -f application/libraries/Wa_leads.php ] && [ -f application/libraries/Wa_queue.php ] || { echo "Run from /var/www/team (lead automation must be installed)."; exit 1; }
+OWNER=$(stat -c '%U:%G' application/libraries/Wa_queue.php)
+TMP=$(mktemp -d)
+base64 -d <<'B64' | tar xz -C "$TMP"
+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
+hhpqqKG/Sf8DOybqBwBQAAA=
+B64
+php -l "$TMP/Wa_leads.php" >/dev/null || { echo "SYNTAX ERROR, nothing changed"; exit 1; }
+python3 "$TMP/patch_p6.py" || exit 1
+cp application/libraries/Wa_leads.php "application/libraries/Wa_leads.php.bak_$(date +%Y%m%d_%H%M%S)"
+cp "$TMP/Wa_leads.php" application/libraries/Wa_leads.php; chown "$OWNER" application/libraries/Wa_leads.php application/libraries/Wa_queue.php
+php -l application/libraries/Wa_queue.php >/dev/null || { echo "SYNTAX ERROR after patch: restore the .bak_ file"; exit 1; }
+php "$TMP/phase6_db.php"
+rm -rf "$TMP"
+echo "Installed. Names are cleaned now. Switch on lead_welcome_noname after WATI approves the new template."
