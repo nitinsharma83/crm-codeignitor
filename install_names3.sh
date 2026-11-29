@@ -1,0 +1,81 @@
+#!/bin/bash
+# Lead names v3: welcome waits for the agent to type the name (up to 1 hour). Safe if v2 was already installed.
+# Run: cd /var/www/team && sudo bash install_names3.sh
+set -e
+[ -f application/libraries/Wa_leads.php ] && [ -f application/libraries/Wa_queue.php ] || { echo "Run from /var/www/team (lead automation must be installed)."; exit 1; }
+OWNER=$(stat -c '%U:%G' application/libraries/Wa_queue.php)
+TMP=$(mktemp -d)
+base64 -d <<'B64' | tar xz -C "$TMP"
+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
+j4gAUAAA
+B64
+php -l "$TMP/Wa_leads.php" >/dev/null || { echo "SYNTAX ERROR, nothing changed"; exit 1; }
+python3 "$TMP/patch_p7.py" || exit 1
+cp application/libraries/Wa_leads.php "application/libraries/Wa_leads.php.bak_$(date +%Y%m%d_%H%M%S)"
+cp "$TMP/Wa_leads.php" application/libraries/Wa_leads.php; chown "$OWNER" application/libraries/Wa_leads.php application/libraries/Wa_queue.php
+php -l application/libraries/Wa_queue.php >/dev/null && php -l application/libraries/Wa_leads.php >/dev/null || { echo "SYNTAX ERROR after patch: restore the .bak_ files"; exit 1; }
+php "$TMP/phase8_db.php"
+rm -rf "$TMP"
+echo "Installed. Welcome for call leads now waits for the agent to type the name (max 1 hour), then goes at once."
